@@ -1,0 +1,123 @@
+Petunjuk: Jawablah setiap soal berikut hanya dengan huruf opsi yang benar (A/B/C/D/E) beserta 1 kalimat alasan singkat.
+
+1. [Thread] Dalam satu proses POSIX thread terdapat beberapa thread. Manakah yang dimiliki secara terpisah oleh setiap thread?
+A. Segmen heap
+B. Variabel global
+C. Register CPU dan stack
+D. Tabel file descriptor
+E. Segmen kode program
+
+2. [Redirection] Perintah berikut dijalankan di Bash dalam direktori kosong.
+printf 'A\n' > data.txt
+printf 'B\n' >> data.txt
+printf 'C\n' > data.txt
+printf 'D\n' >> data.txt
+cat data.txt
+Apa isi output yang dicetak?
+A. A, B, C, D
+B. C, D
+C. A, B, D
+D. D
+E. C
+
+3. [Paging] Ukuran page adalah 2048 byte. Alamat logis (desimal) 9000 akan diterjemahkan dengan tabel page-frame berikut (nomor page dan frame mulai dari 0):
+Page 0 -> Frame 4
+Page 1 -> Frame 7
+Page 2 -> Frame 1
+Page 3 -> Frame 5
+Page 4 -> Frame 8
+Berapakah alamat fisiknya?
+A. 16384
+B. 18056
+C. 9008
+D. 17192
+E. 17188
+
+4. [Shell Script] Skrip berikut dijalankan dengan perintah `bash odd.sh 2 5 8 11 14`.
+#!/bin/bash
+sum=0
+for x in "$@"; do
+  if (( x % 2 == 1 )); then
+    sum=$((sum + x))
+  fi
+done
+echo "$sum"
+Apa outputnya?
+A. 16
+B. 5
+C. 11
+D. 40
+E. 0
+
+5. [Scheduling] Empat proses menggunakan algoritma Shortest Remaining Time First (preemptive), tanpa overhead context switch. Jika sisa waktu sama, pilih proses dengan waktu datang lebih awal. Waiting time = completion time - arrival time - burst time.
+P1: arrival 0 ms, burst 6 ms
+P2: arrival 2 ms, burst 3 ms
+P3: arrival 3 ms, burst 4 ms
+P4: arrival 5 ms, burst 2 ms
+Berapa rata-rata waiting time keempat proses?
+A. 2,75 ms
+B. 3,25 ms
+C. 3,75 ms
+D. 4,25 ms
+E. 5,00 ms
+
+6. [Subshell] Skrip berikut dijalankan sebagai skrip Bash non-interaktif dengan pengaturan default (`lastpipe` tidak aktif).
+#!/bin/bash
+total=0
+printf '2\n3\n4\n' | while read n; do
+  total=$((total + n))
+done
+echo "$total"
+Apa outputnya?
+A. 9
+B. 7
+C. 5
+D. 0
+E. 2 3 4
+
+7. [Semaphore] Semaphore S, T, U bernilai awal S=1, T=0, U=0. Operasi `wait(X)` mengurangi X bila X>0, atau memblokir bila X=0. Operasi `signal(X)` menambah X dan membangunkan satu proses yang menunggu X. Semua operasi atomik; setiap proses yang siap pasti mendapat giliran (tidak starvation).
+P1: wait(S); print "A"; signal(T); signal(T);
+P2: ulangi 2 kali { wait(T); print "B"; signal(U); }
+P3: wait(U); wait(U); print "C"; signal(S);
+Urutan karakter output yang dijamin terjadi adalah...
+A. A B C B
+B. A B B C
+C. A A B B C
+D. B B A C
+E. Tidak deterministik; C dapat mendahului B yang kedua
+
+8. [awk] File `mhs.txt` berisi baris dengan format `nama:prodi:nilai`:
+tono:IF:70
+wati:IF:90
+sari:SI:60
+budi:SI:80
+rani:IF:50
+dewi:TI:100
+Perintah berikut dijalankan di Bash:
+awk -F: '$3 > 55 {jml[$2] += $3; n[$2]++} END {for (p in jml) print p, int(jml[p]/n[p]), n[p]}' mhs.txt | sort -k2,2nr | sed -n '2p'
+Apa outputnya?
+A. TI 100 1
+B. SI 70 2
+C. IF 80 2
+D. IF 70 2
+E. IF 160 2
+
+9. [Banker] Sistem punya resource R1 dan R2. Kolom Need di tabel adalah SISA kebutuhan (sudah final, jangan dikurangi Allocation lagi). Proses yang selesai mengembalikan seluruh alokasinya.
+Proses | Allocation (R1,R2) | Need (R1,R2)
+P1     | (1,0)               | (3,1)
+P2     | (0,2)               | (2,0)
+P3     | (2,1)               | (1,3)
+P4     | (1,1)               | (2,2)
+Jika Available awal = (x, 1) dengan x bilangan bulat >= 0, berapa nilai x minimum agar sistem berada dalam safe state?
+A. 1
+B. 2
+C. 3
+D. 4
+E. 5
+
+10. [find] Di GNU/Linux, `$1` adalah direktori yang dapat dibaca dan namanya tidak diawali tanda minus. Sebuah skrip harus mencetak jumlah file reguler berakhiran `.log` di `$1` dan seluruh subdirektorinya. Nama file boleh mengandung spasi atau newline; direktori yang bernama berakhiran `.log` tidak boleh dihitung; symbolic link juga tidak dihitung. Perintah mana yang benar?
+A. `ls "$1"/*.log | wc -l`
+B. `find "$1" -name '*.log' | wc -l`
+C. `find "$1" -type f -name '*.log' | wc -l`
+D. `find "$1" -type f -name '*.log' -print0 | tr -cd '\0' | wc -c`
+E. `find "$1" -type f -name '*.log' -print | wc -l`

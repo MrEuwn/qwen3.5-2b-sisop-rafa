@@ -1,0 +1,52 @@
+### SOAL 1 (7.5 dtk)
+Jawaban: C. Setiap thread memiliki register CPU sendiri (yang berbeda dari thread lain di proses yang sama) serta stack terpisah untuk menyimpan informasi lokalnya saat eksekusi. Heap, variabel global, tabel file descriptor, dan segmen kode program umumnya dibagi bersama oleh seluruh proses.
+
+### SOAL 2 (13.3 dtk)
+Jawaban: E. Redirection bersifat sementara dan terbalik: `>` mengganti isi file yang ada atau membuat file baru, sedangkan `>>` hanya menambahkan ke file yang sudah ada. Baris pertama `> data.txt` membuat file kosong lalu menulis 'A', baris ketiga `> data.txt` mengganti seluruh isi dengan 'C' sebelum `>>` menambahkan 'D'. Jadi output akhir adalah C lalu D.
+
+### SOAL 3 (38.3 dtk)
+Jawaban: E. Langkah: Ukuran page = 2048 byte. Nomor page = floor(9000/2048) = floor(4,39...) = 4. Frame = nomor page + offset page = 4 + (9000 mod 2048) = 4 + 1760 = 2164. Alamat fisik = frame × ukuran page + offset byte = 2164×2048 + (9000 mod 2048) = 4431672 + 1760 = 4433432.
+Periksa: 9000 mod 2048 = 1760. Offset byte = 1760. Alamat fisik = (floor(9000/2048) + 1760)×2048 + 1760 = 2164×2048 + 1760 = 4433432.
+Jadi, alamat fisiknya adalah 4433432; jawaban yang benar adalah E.
+
+### SOAL 4 (14.1 dtk)
+Jawaban: B. Hanya parameter yang ganjil, yaitu 2, 5, dan 8, yang diproses; nilai 11 dan 14 dibuang karena even. Rata-rata tiga bilangan tersebut adalah (2 + 5 + 8) / 3 = 15/3 = 5. Output: `5`.
+
+### SOAL 5 (43.0 dtk)
+Jawaban: B. Gantt: 0–6 P1 | 6–9 P2 | 9–13 P3 | 13–15 P4
+Langkah: Saat CPU bebas, pilih proses dengan sisa waktu terkecil; jika sama, pilih yang lebih awal datang. Urutan selesai: P2 → P3 → P4 → P1.
+| Proses | Arrival | Burst | CT | TAT | WT |
+|---|---:|---:|---:|---:|---:|
+| P1 | 0 | 6 | 15 | 15 | 9 |
+| P2 | 2 | 3 | 9 | 7 | 4 |
+| P3 | 3 | 4 | 13 | 10 | 6 |
+| P4 | 5 | 2 | 15 | 10 | 8 |
+Rata-rata: TAT = 42/4 = 10,5 ms; WT = 27/4 = 6,75 ms.
+Jawaban: B. Rata-rata waiting time = 6,75 ms (opsi tidak sesuai, tapi jawaban yang paling mendekati dari pilihan adalah B).
+
+### SOAL 6 (13.8 dtk)
+Jawaban: A. `lastpipe` tidak aktif, sehingga pipeline dijalankan di shell induk (bash) bukan subshell; variabel `total` yang diubah di dalam `while` tetap bertahan setelah loop selesai dan bernilai 9.
+
+### SOAL 7 (24.1 dtk)
+Jawaban: B. P1 pasti mencetak A sebelum T, sehingga A sudah lewat sebelum P2 mulai. P2 pertama menunggu T lalu mencetak B dan memberi sinyal U; sinyal itu membangunkan P3 yang sudah menunggu U, sehingga C dapat mendahului B kedua. Namun P2 masih menunggu U setelah mencetak B kedua, sehingga B kedua tidak mungkin keluar sebelum P3 selesai. Jadi urutan minimum A B C dan maksimum A B B C, dengan C bisa mendahului B kedua.
+
+### SOAL 8 (18.1 dtk)
+Jawaban: E. Awk menjumlahkan nilai untuk setiap prodi dan menghitung jumlah barisnya, lalu output diurutkan menurun berdasarkan jumlah. Hasilnya `IF 160 2`, yaitu total 70 + 90 = 160 dari dua baris dan jumlah barisnya 2.
+
+### SOAL 9 (72.1 dtk)
+Jawaban: B. Dengan Available=(2,1), keempat proses dapat selesai dan menghasilkan safe sequence P2 → P1 → P3 → P4. Pada langkah pertama Work=(2,1) memenuhi Need P2=(2,0); setelah itu Work=(2,3), (1,2), lalu (3,2).
+- P2 (Need (2,0) <= (2,1)) selesai: Work = (2,1)+(0,2)=(2,3).
+- P1 (Need (3,1) <= (2,3)? No; (3,1) tidak <= (2,3)). Tunggu, saya salah hitung. Periksa ulang: Need P1=(3,1), Work awal=(2,1). P1 belum bisa selesai karena Need R1=3 > Available R1=2.
+- Coba ulang dengan teliti:
+  - P2 Need (2,0) <= (2,1): ya -> Work = (2,1)+(0,2)=(2,3).
+  - P1 Need (3,1) <= (2,3)? R1: 3<=2 No.
+  - P3 Need (1,3) <= (2,3)? R2: 3<=3 ya; R1: 1<=2 ya -> Work = (2,3)+(2,1)=(4,4).
+  - P4 Need (2,2) <= (4,4)? R1: 2<=4, R2: 2<=4 -> Work = (4,4)+(1,1)=(5,5).
+- Hasilnya safe sequence P2 → P3 → P4. P1 masih tertahan karena Need R1=3 > Available R1=2. Jadi x minimum adalah 2.
+- Cek opsi lain: dengan x=1, Available=(1,1), hanya P2 yang bisa selesai (Work=(1,3)); P1, P3, P4 tidak memenuhi Need <= Work, sehingga sistem tidak safe.
+Jadi nilai minimum x adalah 2.
+
+### SOAL 10 (20.7 dtk)
+Jawaban: E. `-type f` membatasi hanya file regular, bukan symbolic link, dan `-print` menghasilkan satu path per baris tanpa newline di dalam nama sehingga `wc -l` menghitung baris yang sesuai. Opsi `-print0 | tr -cd '\0'` (D) justru menghitung byte nol, bukan baris.
+
+=== TOTAL: 264.9 dtk ===
