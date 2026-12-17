@@ -189,9 +189,24 @@ Modelfile                  Modelfile Ollama (identitas + parameter)
 agent_os.py                Router + Bash sandbox + verifier + fallback LLM
 os_verifier.py             Verifier paging, SRTF, Banker
 rag_os.py                  RAG lokal BM25 atas PDF materi (opsional)
+jalankan.bat               Launcher sekali klik (unduh + jalankan llamafile)
 data/final_v3/             Dataset rilis v3 (train 1.270, valid 68)
 data/benchmark/            Soal benchmark3 + hasil benchmark v3 & agent
 ```
+
+### ⚡ Jalur sekali klik — llamafile (tanpa Ollama / Python)
+
+Untuk langsung chat di Windows **tanpa install apa pun**, gunakan paket [Release v1.0.0](https://github.com/MrEuwn/qwen3.5-2b-sisop-rafa/releases/tag/v1.0.0):
+
+1. Unduh **`jalankan.bat`** dari root repo ini (taruh di folder mana saja).
+2. **Klik dua kali** `jalankan.bat`. Pada run pertama ia mengunduh `qwen3.5-2b-sisop-rafa.llamafile.exe` (±1,92 GiB) dari release, lalu langsung menjalankannya. Run berikutnya memakai file yang sama.
+
+Isi paket: runtime **llamafile v0.10.7 thin** + bobot Q8_0 + default args (`--reasoning off`, `-c 8192`, `--temp 0.2`, `--top-p 0.9`, `--repeat-penalty 1.05`) dalam **satu file `.exe`** mandiri. System prompt identitas sudah disematkan di chat template sebagai default, jadi begitu terbuka model langsung mengenal dirinya **Qwen3.5-2B-Sisop-Rafa** buatan **Prafasta Raditya Mahendra**.
+
+- **SHA-256 `qwen3.5-2b-sisop-rafa.llamafile.exe`:** `8d162426a4426e43641ff32d7955e2e4c120d3af869167e3e780772cc2d67693`
+- Windows 10/11 x64, **CPU saja** (runtime thin tanpa CUDA/Vulkan). Chat tampil di terminal; server/web UI lokal tersedia di `http://127.0.0.1:8080`. Butuh koneksi internet hanya saat unduhan pertama.
+- Binary tidak ditandatangani; bila SmartScreen muncul pilih **More info → Run anyway** setelah mencocokkan SHA-256.
+- Bobot sama dengan GGUF di Hugging Face; khusus kemasan llamafile, tensor gabungan `attn_qkv_gate` / `ssm_beta_alpha` dipecah lossless ke format yang didukung llamafile v0.10.7 dan identitas ditambahkan ke chat template. Lihat [release notes](https://github.com/MrEuwn/qwen3.5-2b-sisop-rafa/releases/tag/v1.0.0) untuk detail.
 
 ### Menjalankan agent di laptop
 
